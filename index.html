@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PantryChef — Recipe Finder by Ingredients</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon">🍳</span>
+        <div>
+          <h1>PantryChef</h1>
+          <p class="tagline">Cook smarter with what’s already in your kitchen</p>
+        </div>
+      </div>
+
+      <nav class="view-tabs" aria-label="Recipe Views">
+        <button id="tab-explore" class="tab-btn active" data-view="explore">Explore Recipes</button>
+        <button id="tab-saved" class="tab-btn" data-view="saved">
+          Saved <span id="saved-count" class="badge-pill">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Pantry Input Section -->
+    <section id="pantry-section" class="pantry-card">
+      <div class="pantry-top">
+        <div>
+          <h2>What’s in your pantry?</h2>
+          <p class="subtext">Add ingredients to rank recipes by match percentage.</p>
+        </div>
+        <button id="clear-all-btn" class="btn-ghost" title="Clear all ingredients">Clear All</button>
+      </div>
+
+      <form id="ingredient-form" class="input-row">
+        <input
+          type="text"
+          id="ingredient-input"
+          placeholder="Type an ingredient (e.g., eggs, tomato, garlic, rice)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary">Add Ingredient</button>
+      </form>
+
+      <!-- Selected Ingredient Tags -->
+      <div id="selected-tags" class="tags-container" aria-live="polite"></div>
+
+      <!-- Quick-Add Staples -->
+      <div class="staples-wrapper">
+        <span class="staples-label">Quick add:</span>
+        <div id="quick-staples" class="staples-list"></div>
+      </div>
+    </section>
+
+    <!-- Filter & Sort Bar -->
+    <section class="controls-bar">
+      <div class="filters-group">
+        <label class="toggle-control">
+          <input type="checkbox" id="strict-mode-toggle" />
+          <span>100% Match Only (0 missing)</span>
+        </label>
+
+        <select id="diet-filter" aria-label="Filter by diet">
+          <option value="all">All Diets</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Vegan">Vegan</option>
+          <option value="High-Protein">High-Protein</option>
+        </select>
+
+        <select id="time-filter" aria-label="Filter by prep time">
+          <option value="all">Any Time</option>
+          <option value="15">Under 15 mins</option>
+          <option value="30">Under 30 mins</option>
+        </select>
+      </div>
+
+      <div class="sort-group">
+        <label for="sort-select">Sort by:</label>
+        <select id="sort-select">
+          <option value="match">Best Match (%)</option>
+          <option value="time">Fastest Prep Time</option>
+          <option value="calories">Lowest Calories</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Results Summary -->
+    <div class="results-meta">
+      <p id="results-count">Showing all recipes</p>
+    </div>
+
+    <!-- Recipe Grid -->
+    <section id="recipe-grid" class="recipe-grid"></section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">🥗</div>
+      <h3 id="empty-title">No matching recipes found</h3>
+      <p id="empty-desc">Try adding more ingredients or relaxing your filters.</p>
+      <button id="reset-filters-btn" class="btn-primary">Reset Filters</button>
+    </section>
+  </main>
+
+  <!-- Recipe Detail Modal -->
+  <div id="recipe-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="close-modal-btn" class="modal-close" aria-label="Close modal">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
